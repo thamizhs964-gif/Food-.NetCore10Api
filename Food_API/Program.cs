@@ -15,6 +15,18 @@ builder.Services.AddScoped<IFoodRepository, FoodRepositories>();
 builder.Services.AddScoped<IFoodService, FoodService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(FoodMasterProfile).Assembly));
 
+var AllowAngular = "_allowAngular"; builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: AllowAngular,
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -84,6 +96,7 @@ app.UseSwaggerUI();
 //{
 //  app.MapOpenApi();
 //}
+app.UseCors(AllowAngular);
 
 app.UseAuthorization();
 
